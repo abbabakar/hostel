@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Maintenance Dashboard</title>
+    <link rel="stylesheet" href="/css/student.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <div class="header-top">
+                <h1>Hostel Maintenance</h1>
+                <div class="header-user-info">
+                    <span id="profileRoleDisplay">Student</span> | 
+                    <span id="profileEmailDisplay"></span>
+                    <button id="logout-btn" type="button" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+            <div class="header-nav-links">
+                 <button class="nav-btn active" data-content="new-request-section">New Request</button>
+                <button class="nav-btn" data-content="requests-list-section">My Requests</button>
+                <button class="nav-btn" data-content="profile-section">Dashboard Stats</button>
+            </div>
+        </header>
+
+        <main>
+             <div id="new-request-section" class="content-section">
+                <h2>Submit New Maintenance Request</h2>
+                <form id="newRequestForm" enctype="multipart/form-data">
+                    
+                    <div class="form-group">
+                        <label for="reqHostelName">Hostel Name</label>
+                        <input type="text" id="reqHostelName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reqRoomNumber">Room Number</label>
+                        <input type="text" id="reqRoomNumber" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="reqCategory">Category</label>
+                        <select id="reqCategory" required>
+                            <option value="" disabled selected>Select Issue Category</option>
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Infrastructure">Infrastructure</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reqDescription">Description of Problem</label>
+                        <textarea id="reqDescription" rows="4" required></textarea>
+                    </div>
+                     <div class="form-group">
+                        <label for="complaintImage">Upload Image (Optional)</label>
+                        <input type="file" id="complaintImage" name="complaintImage" accept="image/*">
+                    </div>
+                    <button type="submit" class="submit-btn green-btn">Submit Request</button>
+                    <div id="request-message" class="message hidden"></div>
+                </form>
+            </div>
+
+
+            <div id="requests-list-section" class="content-section hidden">
+                <h2>My Submitted Requests</h2>
+                <div id="requests-list-area">
+                    <p>Loading your requests...</p>
+                </div>
+            </div>
+
+            <div id="profile-section" class="content-section hidden">
+                 <h2>Dashboard Stats</h2>
+
+                 <div id="student-profile-details">
+                    <p>Loading profile details...</p>
+                 </div>
+            </div>
+
+             <div id="editRequestModal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-btn" onclick="closeModal('editRequestModal')">&times;</span>
+                    <h2 style="text-align:center; color: blue;">Edit Pending Request</h2>
+                    <form id="editRequestForm">
+                        <input type="hidden" id="editRequestId">
+                        <div class="form-group">
+                            <label for="editCategory">Category</label>
+                            <select id="editCategory" required>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Infrastructure">Infrastructure</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editDescription">Description</label>
+                            <textarea id="editDescription" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn edit-btn">Update Request</button>
+                        <div id="edit-message" class="message hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/student.js"></script>
+</body>
+</html>

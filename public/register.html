@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="/css/register.css"> </head>
+<body>
+    <div class="container">
+        <h2 style="color:#007bff; padding:20px; font-size:large">Student Registration</h2>
+        <form id="registrationForm">
+            <div class="input-group">
+                <label for="reg_number">Registration Number</label>
+                <input type="text" id="reg_number" required>
+            </div>
+            <div class="input-group">
+                <label for="first_name">First Name</label>
+                <input type="text" id="first_name" required>
+            </div>
+            <div class="input-group">
+                <label for="last_name">Last Name</label>
+                <input type="text" id="last_name" required>
+            </div>
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <div class="input-group">
+                <label for="hostel_name">Hostel Name (Optional)</label>
+                <input type="text" id="hostel_name">
+            </div>
+            <div class="input-group">
+                <label for="room_number">Room Number (Optional)</label>
+                <input type="text" id="room_number">
+            </div>
+            <div class="input-group">
+                <label for="level">Academic Level</label>
+                <select id="level" required>
+                    <option value="" disabled selected>Select Level</option>
+                    <option value="100">100</option>
+                    <option value="200">200</option>
+                    <option value="300">300</option>
+                    <option value="400">400</option>
+                </select>
+            </div>
+            <button type="submit">Register</button>
+            <p id="message" class="error"></p>
+        </form>
+        <p>Already Registered? <a href="login.html" style="text-decoration:none; color:red">Login Here</a></p>
+    </div>
+
+    <script src="/js/register.js"></script>
+</body>
+</html>

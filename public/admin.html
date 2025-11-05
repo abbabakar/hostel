@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Maintenance Dashboard</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <div class="header-top">
+                <h1>Admin Control Panel</h1>
+                <div class="header-user-info">
+                    <span id="profileRoleDisplay">Administrator</span> | 
+                    <span id="profileEmailDisplay">admin@gmail.com</span>
+                    <button id="logout-btn" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+            <div class="header-nav-links">
+                 <button class="nav-btn active" data-content="all-requests-section">All Requests</button>
+                <button class="nav-btn" data-content="technicians-section">Manage Technicians</button>
+                <button class="nav-btn" data-content="stats-section">Stats Overview</button> </div>
+        </header>
+
+        <main>
+             <div id="all-requests-section" class="content-section">
+                <h2>Maintenance Requests Overview</h2>
+                <div class="filter-controls">
+                    <label for="statusFilter">Filter by Status:</label>
+                    <select id="statusFilter" onchange="fetchRequests()">
+                        <option value="all">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                <div id="all-requests-list-area">
+                    <p>Loading requests...</p>
+                </div>
+            </div>
+
+            <div id="technicians-section" class="content-section hidden">
+                <h2>Technician Management</h2>
+                <button id="addNewTechnicianBtn" class="green-btn" onclick="openTechnicianModal('create')">Add New Technician</button>
+                <div id="technicians-list-area" style="margin-top: 20px;">
+                    <p>Loading technicians...</p>
+                </div>
+            </div>
+
+            <div id="stats-section" class="content-section hidden">
+                <h2>System Statistics</h2>
+                <div id="stats-grid" class="stats-grid">
+                    </div>
+                <div id="stats-message" class="message hidden"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="assignRequestModal" class="modal hidden">
+        <div class="modal-content enhanced-modal"> <span class="close-btn" onclick="closeModal('assignRequestModal')">&times;</span>
+            <h2 style="text-align:center; color: #0056b3;">Assign Technician</h2>
+            <form id="assignRequestForm">
+                <input type="hidden" id="assignRequestId">
+                <p class="modal-summary">Request: <strong id="assignRequestSummary"></strong></p>
+                
+                <div class="form-group enhanced-group"> <label for="technicianSelect">Select Technician</label>
+                    <select id="technicianSelect" required>
+                        </select>
+                </div>
+                
+                <button type="submit" class="submit-btn edit-btn">Assign Task</button>
+                <div id="assign-message" class="message hidden"></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="statusUpdateModal" class="modal hidden">
+        <div class="modal-content enhanced-modal"> <span class="close-btn" onclick="closeModal('statusUpdateModal')">&times;</span>
+            <h2 style="text-align:center; color: #0056b3;">Update Request Status</h2>
+            <form id="statusUpdateForm">
+                <input type="hidden" id="updateRequestId">
+                <p class="modal-summary">Request: <strong id="updateRequestSummary"></strong></p>
+                
+                <div class="form-group enhanced-group"> <label for="statusAction">Set New Status</label>
+                    <select id="statusAction" required>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                
+                <div class="form-group enhanced-group"> <label for="resolutionNotes">Resolution Notes (Required)</label>
+                    <textarea id="resolutionNotes" rows="4" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn green-btn">Confirm Update</button>
+                <div id="status-message" class="message hidden"></div>
+            </form>
+        </div>
+    </div>
+
+     <div id="technicianModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('technicianModal')">&times;</span>
+            <h2 id="technicianModalTitle" style="text-align:center; color: #0056b3;">Add Technician</h2>
+            <form id="technicianForm">
+                <input type="hidden" id="techId">
+                <div class="form-group">
+                    <label for="techFirstName">First Name</label>
+                    <input type="text" id="techFirstName" required>
+                </div>
+                 <div class="form-group">
+                    <label for="techLastName">Last Name</label>
+                    <input type="text" id="techLastName">
+                </div>
+                <div class="form-group">
+                    <label for="techEmail">Email</label>
+                    <input type="email" id="techEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="techPhone">Phone Number (Optional)</label>
+                    <input type="text" id="techPhone">
+                </div>
+                <div class="form-group">
+                    <label for="techExpertise">Expertise</label>
+                    <input type="text" id="techExpertise" required placeholder="e.g., Plumbing, Electrical">
+                </div>
+                <button type="submit" id="techSubmitBtn" class="submit-btn green-btn">Save Technician</button>
+                <div id="tech-message" class="message hidden"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>
